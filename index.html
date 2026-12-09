@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FORMA — Магазин кухонных ножей</title>
-  <meta name="description" content="FORMA — магазин кухонных ножей. Точность, комфорт и продуманная эргономика для разных кухонных задач.">
+  <title>FORMA — кухонные ножи Samura, Tojiro, Kai</title>
+  <meta name="description" content="FORMA — магазин кухонных ножей Samura, Tojiro и Kai. Восемь реальных моделей с артикулами, подтверждёнными характеристиками, актуальными ценами и ссылками на источник.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%232f4a3a'/%3E%3Cpath d='M32 12c7 10 10.5 16.5 10.5 22.2 0 7.4-4.9 12.7-10.5 16.8-5.6-4.1-10.5-9.4-10.5-16.8C21.5 28.5 25 22 32 12Z' fill='none' stroke='%23f7f4ef' stroke-width='2'/%3E%3Cpath d='M32 21v20' stroke='%23f7f4ef' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -60,21 +61,29 @@
       min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
     }
     .brand {
-      font-size: 1.35rem; font-weight: 500; letter-spacing: 0.34em;
-      text-transform: uppercase; line-height: 1; padding-left: 0.34em; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 11px;
+      line-height: 1; flex-shrink: 0; color: var(--text);
+    }
+    .brand-mark { width: 23px; height: 23px; flex-shrink: 0; }
+    .brand-mark path { fill: none; stroke: var(--forest); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+    .brand-word {
+      font-family: var(--serif); font-size: 1.52rem; font-weight: 600;
+      letter-spacing: 0.27em; text-transform: uppercase; line-height: 1;
+      padding-left: 0.27em;
     }
     .nav-wrap { display: flex; align-items: center; }
     .nav { list-style: none; display: flex; align-items: center; gap: 38px; }
-    .nav a {
+    .nav a, .nav .nav-about {
       font-size: 0.76rem; letter-spacing: 0.16em; text-transform: uppercase;
       color: #57534e; position: relative; padding: 6px 0; transition: color 0.25s ease;
+      background: none; border: 0; cursor: pointer;
     }
-    .nav a::after {
+    .nav a::after, .nav .nav-about::after {
       content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
       background: var(--terra); transform: scaleX(0); transform-origin: left; transition: transform 0.25s ease;
     }
-    .nav a:hover { color: #171615; }
-    .nav a:hover::after { transform: scaleX(1); }
+    .nav a:hover, .nav .nav-about:hover { color: #171615; }
+    .nav a:hover::after, .nav .nav-about:hover::after { transform: scaleX(1); }
 
     .header-actions { display: flex; align-items: center; gap: 10px; margin-left: 10px; }
     .cart-trigger {
@@ -151,7 +160,7 @@
     .visual-frame { position: relative; width: 100%; min-height: 660px; background: #e8e2d9; border: 1px solid #ddd5ca; overflow: hidden; }
     .visual-frame img {
       width: 100%; height: 100%; min-height: 660px; object-fit: cover; object-position: center 45%;
-      filter: saturate(0.72) contrast(1.02) brightness(0.97); transition: transform 1.4s ease;
+      filter: saturate(0.8) contrast(1.03) brightness(0.98); transition: transform 1.4s ease;
     }
     .visual-frame:hover img { transform: scale(1.015); }
     .visual-frame::before {
@@ -181,8 +190,8 @@
       display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
     }
     .trust-mark svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 1.3; }
-    .trust-item h3 { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #2f2e2c; margin-bottom: 4px; }
-    .trust-item p { font-size: 0.78rem; line-height: 1.7; color: #77736e; }
+    .trust-item .trust-title { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: #2f2e2c; margin-bottom: 4px; }
+    .trust-item p { font-size: 0.78rem; line-height: 1.7; color: #6a6661; }
 
     /* Shared */
     .section-label {
@@ -210,7 +219,7 @@
     .why-card p { font-size: 0.9rem; line-height: 1.85; color: #66625d; margin-bottom: 14px; }
     .why-card p:last-child { margin-bottom: 0; }
     .why-solution { font-size: 0.76rem; line-height: 1.7; color: #5f6658; letter-spacing: 0.01em; }
-    .why-solution span { color: var(--terra); }
+    .why-solution span { color: #9c563e; }
 
     .why-solutions { margin-top: 52px; padding-top: 34px; border-top: 1px solid #d8d0c5; }
     .why-solutions-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 26px; flex-wrap: wrap; }
@@ -222,34 +231,70 @@
 
     /* Catalog */
     .catalog { padding: 112px 0 108px; background: var(--bg); scroll-margin-top: 96px; }
-    .products-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 28px; }
+    .products-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 38px 28px; }
+    .catalog-note {
+      margin-top: 46px; padding-top: 22px; border-top: 1px solid var(--line);
+      font-size: 0.72rem; line-height: 1.8; color: #7d7871; max-width: 880px;
+    }
+    .catalog-note a { color: var(--olive-dark); border-bottom: 1px solid #c3cab9; }
+    .catalog-note a:hover { color: var(--terra); border-color: var(--terra); }
     .product-card { min-width: 0; display: flex; flex-direction: column; background: transparent; }
     .product-open {
       display: flex; flex-direction: column; text-align: left; width: 100%; padding: 0;
       background: transparent; border: none; cursor: pointer;
     }
-    .product-media { position: relative; aspect-ratio: 4 / 5.1; background: #ece7df; border: 1px solid #e3dbd1; margin-bottom: 22px; overflow: hidden; }
+    .product-media {
+      position: relative; aspect-ratio: 4 / 4.55; margin-bottom: 20px; overflow: hidden;
+      background:
+        radial-gradient(120% 82% at 50% 36%, #fbf8f3 0%, #f1ece4 58%, #e7e0d5 100%);
+      border: 1px solid #ded5c9;
+    }
+    .product-media::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.55), rgba(255,255,255,0) 42%),
+        radial-gradient(60% 42% at 50% 82%, rgba(60,52,42,0.10), rgba(60,52,42,0) 70%);
+    }
+    .product-media::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: linear-gradient(180deg, rgba(23,22,21,0.05) 0%, rgba(23,22,21,0) 24%, rgba(23,22,21,0) 78%, rgba(23,22,21,0.05) 100%);
+    }
     .product-media img {
-      width: 100%; height: 100%; object-fit: cover; filter: saturate(0.62) contrast(1.02) brightness(0.99);
+      position: relative; z-index: 0;
+      width: 100%; height: 100%; object-fit: contain; padding: 26px 18px;
+      mix-blend-mode: multiply;
+      filter: saturate(0.92) contrast(1.04);
       transition: transform 0.8s ease, filter 0.5s ease;
     }
     .product-open:hover .product-media img,
-    .product-open:focus-visible .product-media img { transform: scale(1.03); filter: saturate(0.88) contrast(1.02); }
+    .product-open:focus-visible .product-media img { transform: scale(1.035); filter: saturate(0.98) contrast(1.05); }
     .product-open:focus-visible { outline: 1px solid var(--forest); outline-offset: 6px; }
     .product-index {
-      position: absolute; top: 18px; left: 18px; font-size: 0.64rem; letter-spacing: 0.16em;
-      text-transform: uppercase; color: #4f4d4a; background: rgba(247, 244, 239, 0.88); padding: 8px 10px; z-index: 2;
+      position: absolute; top: 14px; left: 14px; font-size: 0.6rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: #5b5751; background: rgba(250,247,242,0.92);
+      border: 1px solid rgba(90,82,72,0.12); padding: 7px 9px; z-index: 2;
     }
     .product-badge {
-      position: absolute; top: 18px; right: 18px; font-size: 0.6rem; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--olive-dark); padding: 8px 0 4px;
-      border-bottom: 1px solid rgba(111, 122, 95, 0.55); z-index: 2;
+      position: absolute; top: 14px; right: 14px; font-size: 0.58rem; letter-spacing: 0.13em;
+      text-transform: uppercase; color: #f7f4ef; padding: 7px 9px;
+      background: rgba(28, 26, 23, 0.58); backdrop-filter: blur(6px);
+      border: 1px solid rgba(247, 244, 239, 0.18); z-index: 2;
     }
-    .product-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
-    .product-name { font-family: var(--serif); font-size: 1.85rem; line-height: 1.1; font-weight: 500; color: #171717; }
-    .product-price { font-size: 0.86rem; color: #3e3c39; white-space: nowrap; padding-top: 8px; letter-spacing: 0.02em; }
-    .product-meta { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: #7a7772; margin-bottom: 12px; }
-    .product-desc { font-size: 0.86rem; line-height: 1.75; color: #6a6661; margin-bottom: 18px; max-width: 320px; min-height: 44px; }
+    .product-brand {
+      font-size: 0.62rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--olive-dark); margin-bottom: 7px;
+    }
+    .product-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 4px; }
+    .product-name { font-family: var(--serif); font-size: 1.5rem; line-height: 1.12; font-weight: 500; color: #171717; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+    .product-price { font-size: 0.84rem; color: #33312e; white-space: nowrap; padding-top: 7px; letter-spacing: 0.02em; }
+    .product-article { font-size: 0.67rem; letter-spacing: 0.05em; color: #8b857d; margin-bottom: 9px; }
+    .product-facts {
+      font-size: 0.69rem; letter-spacing: 0.05em; color: #56514b; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+    }
+    .product-facts span + span::before { content: "·"; margin-right: 7px; color: #b3a99a; }
+    .product-desc { font-size: 0.83rem; line-height: 1.7; color: #6a6661; margin-bottom: 16px; max-width: 320px; min-height: 42px; }
     .product-actions {
       margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px;
       padding-top: 16px; border-top: 1px solid var(--line);
@@ -271,35 +316,71 @@
     }
     .link-more:hover { color: var(--terra); gap: 14px; }
 
-    /* About */
-    .about { padding: 100px 0; background: var(--bg-warm); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); scroll-margin-top: 96px; }
-    .about-inner { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; align-items: end; }
-    .about h2 { font-family: var(--serif); font-size: clamp(2.1rem, 4.2vw, 3.7rem); line-height: 1.1; font-weight: 500; max-width: 520px; color: #141414; }
-    .about-text { max-width: 640px; }
-    .about-text p { font-size: 1rem; line-height: 2; color: #666360; margin-bottom: 22px; }
-    .about-text p:last-of-type { margin-bottom: 0; }
-    .about-signature { margin-top: 34px; display: flex; align-items: center; gap: 18px; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: #5f5d59; }
-    .about-signature::before { content: ""; width: 40px; height: 1px; background: var(--terra); }
+    /* About modal */
+    .about-modal {
+      background: rgba(23, 22, 21, 0.55); backdrop-filter: blur(4px);
+      animation: modalFade 0.28s ease both;
+    }
+    .about-dialog {
+      position: relative; width: min(980px, 100%); max-height: calc(100vh - 48px); overflow: auto;
+      background: #f8f5f0; border: 1px solid #d8d1c7; padding: 66px 68px 58px;
+      animation: modalRise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      overflow-x: hidden;
+    }
+    .about-dialog::after {
+      content: "FORMA"; position: absolute; right: -0.06em; bottom: -0.2em;
+      font-family: var(--serif); font-size: clamp(7rem, 15vw, 13rem); line-height: 0.8;
+      letter-spacing: 0.02em; color: rgba(47, 74, 58, 0.05); pointer-events: none; user-select: none;
+    }
+    .about-dialog > * { position: relative; z-index: 1; }
+    .about-dialog .modal-close { top: 20px; right: 20px; background: rgba(248,245,240,0.9); }
+    .about-dialog h2 {
+      font-family: var(--serif); font-size: clamp(2.4rem, 4.6vw, 3.9rem); line-height: 1.02;
+      font-weight: 500; color: #141414; max-width: 720px; margin-bottom: 22px;
+    }
+    .about-intro { font-size: 1rem; line-height: 1.95; color: #5f5b56; max-width: 720px; margin-bottom: 40px; }
+    .about-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 44px;
+      padding: 34px 0 30px; border-top: 1px solid #d8d0c5; border-bottom: 1px solid #d8d0c5;
+    }
+    .about-grid h3 {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--forest); margin-bottom: 10px;
+    }
+    .about-grid p { font-size: 0.88rem; line-height: 1.85; color: #66625d; }
+    .about-note { margin-top: 24px; font-size: 0.73rem; line-height: 1.8; color: #7c7770; max-width: 720px; }
+    .about-foot { margin-top: 30px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .about-signature { display: inline-flex; align-items: center; gap: 14px; font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: #5f5d59; }
+    .about-signature::before { content: ""; width: 34px; height: 1px; background: var(--terra); }
+    .about-foot .btn-primary { min-width: 220px; padding: 16px 28px; }
+    @keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalRise { from { opacity: 0; transform: translateY(22px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
     /* Footer */
     .site-footer { padding: 76px 0 34px; background: #f7f4ef; scroll-margin-top: 96px; }
     .footer-top { display: grid; grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(0, 0.42fr)); gap: 48px; padding-bottom: 42px; border-bottom: 1px solid var(--line); margin-bottom: 28px; }
-    .footer-brand { font-size: 1.2rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; margin-bottom: 22px; padding-left: 0.32em; }
+    .footer-brand {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+      font-family: var(--serif); font-size: 1.32rem; font-weight: 600;
+      letter-spacing: 0.24em; text-transform: uppercase; line-height: 1;
+    }
+    .footer-brand .brand-mark { width: 21px; height: 21px; }
     .footer-about { max-width: 360px; font-size: 0.92rem; line-height: 1.95; color: #6a6763; }
     .footer-col h3 { font-size: 0.69rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #1c1c1b; margin-bottom: 20px; }
     .footer-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .footer-list a, .footer-list p { font-size: 0.88rem; line-height: 1.85; color: #6a6763; }
     .footer-list a { transition: color 0.25s ease; }
     .footer-list a:hover { color: var(--terra); }
-    .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 0.74rem; color: #7d7a75; }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 0.74rem; color: #6a6661; }
 
     /* Modal */
-    .modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(23, 22, 21, 0.46); z-index: 100; }
-    .modal.is-open { display: flex; }
+    .modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(23, 22, 21, 0.5); z-index: 100; }
+    .modal.is-open { display: flex; animation: modalFade 0.28s ease both; }
     .modal-dialog {
       width: min(1120px, 100%); max-height: calc(100vh - 48px); overflow: auto;
       background: #f8f5f0; border: 1px solid #d8d1c7; display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); position: relative;
+      animation: modalRise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
     }
     .modal-close {
       position: absolute; top: 18px; right: 18px; width: 44px; height: 44px;
@@ -307,17 +388,28 @@
       line-height: 1; color: #4a4845; z-index: 2; border: 1px solid transparent; transition: border-color 0.25s ease, color 0.25s ease; background: rgba(248,245,240,0.7);
     }
     .modal-close:hover { color: #141414; border-color: #d6d2cc; }
-    .modal-media { min-height: 600px; background: #ece7df; }
-    .modal-media img { width: 100%; height: 100%; min-height: 600px; object-fit: cover; filter: saturate(0.7) contrast(1.02); }
+    .modal-media {
+      min-height: 600px; background:
+        radial-gradient(120% 82% at 50% 38%, #fbf8f3 0%, #f1ece4 58%, #e7e0d5 100%);
+      border-right: 1px solid #e2dbd1;
+    }
+    .modal-media img {
+      width: 100%; height: 100%; min-height: 600px; object-fit: contain; padding: 46px 30px;
+      mix-blend-mode: multiply; filter: saturate(0.94) contrast(1.04);
+    }
     .modal-content { padding: 56px 56px 48px; display: flex; flex-direction: column; justify-content: center; }
-    .modal-label { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--olive-dark); margin-bottom: 18px; }
-    .modal-content h3 { font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.8rem); line-height: 1; font-weight: 500; color: #141414; margin-bottom: 16px; }
-    .modal-price { font-size: 1rem; color: #2f2e2c; margin-bottom: 28px; letter-spacing: 0.02em; }
+    .modal-label { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--olive-dark); margin-bottom: 16px; }
+    .modal-content h3 { font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.02; font-weight: 500; color: #141414; margin-bottom: 10px; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+    .modal-article { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #8a847c; margin-bottom: 12px; }
+    .modal-price { font-size: 1rem; color: #2f2e2c; margin-bottom: 26px; letter-spacing: 0.02em; }
     .modal-description { font-size: 0.96rem; line-height: 1.95; color: #666360; margin-bottom: 28px; max-width: 430px; }
     .modal-specs { list-style: none; border-top: 1px solid var(--line); margin-bottom: 30px; }
     .modal-specs li { display: flex; justify-content: space-between; gap: 24px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.84rem; line-height: 1.7; }
     .spec-label { color: #7a7772; }
     .spec-value { color: #2f2e2c; text-align: right; }
+    .modal-source { font-size: 0.72rem; line-height: 1.7; color: #7d7a75; margin: -18px 0 22px; }
+    .modal-source a { color: var(--olive-dark); border-bottom: 1px solid #b9c2b2; transition: color 0.25s ease, border-color 0.25s ease; }
+    .modal-source a:hover { color: var(--terra); border-color: var(--terra); }
     .modal-cta-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 20px; }
     .modal-cta-row .btn-primary { min-width: 220px; }
     .btn-secondary {
@@ -341,12 +433,12 @@
     }
     .cart-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
     .cart-head h2 { font-family: var(--serif); font-size: 2.4rem; line-height: 1; font-weight: 500; color: #171615; margin-bottom: 6px; }
-    .cart-sub { font-size: 0.78rem; color: #7a7772; line-height: 1.7; }
+    .cart-sub { font-size: 0.78rem; color: #6a6661; line-height: 1.7; }
     .cart-items { list-style: none; flex: 0 0 auto; }
     .cart-item { display: grid; grid-template-columns: 84px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
-    .cart-item-img { width: 84px; height: 104px; object-fit: cover; background: #ece7df; border: 1px solid #e5dfd7; filter: saturate(0.7); }
+    .cart-item-img { width: 84px; height: 104px; object-fit: contain; background: #efeae2; border: 1px solid #e5dfd7; padding: 6px; mix-blend-mode: multiply; }
     .cart-item-top { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
-    .cart-item-name { font-family: var(--serif); font-size: 1.45rem; line-height: 1.1; color: #1a1918; }
+    .cart-item-name { font-family: var(--serif); font-size: 1.45rem; line-height: 1.1; color: #1a1918; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
     .remove-btn { color: #8a8681; font-size: 1.2rem; line-height: 1; padding: 2px 0 2px 8px; }
     .remove-btn:hover { color: var(--terra); }
     .cart-item-meta { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: #7d7a75; margin-bottom: 12px; }
@@ -362,7 +454,7 @@
     .cart-total-row { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 8px; }
     .cart-total-label { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: #6f6c68; }
     .cart-total-value { font-family: var(--serif); font-size: 2rem; line-height: 1; color: #1a1918; }
-    .cart-note { font-size: 0.74rem; line-height: 1.75; color: #7d7a75; margin-bottom: 20px; }
+    .cart-note { font-size: 0.74rem; line-height: 1.75; color: #6a6661; margin-bottom: 20px; }
 
     .checkout { margin-top: 18px; padding-top: 22px; border-top: 1px solid var(--line); }
     .checkout h3 { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #2f4a3a; margin-bottom: 16px; }
@@ -412,7 +504,6 @@
       .hero-visual { order: 2; min-height: 560px; padding: 10px 0 0; }
       .visual-frame, .visual-frame img { min-height: 560px; }
       .visual-vertical { display: none; }
-      .about-inner { grid-template-columns: 1fr; gap: 36px; }
       .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px; }
       .footer-brand-col { grid-column: span 2; }
       .modal-dialog { grid-template-columns: 1fr; }
@@ -424,6 +515,8 @@
     @media (max-width: 760px) {
       .container, .header-inner, .hero-inner { width: min(1240px, calc(100% - 48px)); }
       .header-inner { min-height: 78px; position: relative; gap: 12px; }
+      .brand-word { font-size: 1.34rem; letter-spacing: 0.24em; padding-left: 0.24em; }
+      .brand-mark { width: 21px; height: 21px; }
       .menu-button { display: inline-flex; }
       .nav-wrap {
         position: absolute; top: calc(100% + 1px); left: 0; width: 100%;
@@ -434,7 +527,7 @@
       .nav { flex-direction: column; align-items: flex-start; gap: 0; padding: 10px 0; }
       .nav li { width: 100%; border-bottom: 1px solid rgba(20, 20, 20, 0.05); }
       .nav li:last-child { border-bottom: none; }
-      .nav a { display: block; padding: 15px 0; }
+      .nav a, .nav .nav-about { display: block; padding: 15px 0; text-align: left; width: 100%; }
       .menu-toggle:checked ~ .nav-wrap { max-height: 280px; opacity: 1; pointer-events: auto; }
       .menu-toggle:checked + .menu-button span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
       .menu-toggle:checked + .menu-button span:nth-child(2) { opacity: 0; }
@@ -455,9 +548,13 @@
       .why-solutions { margin-top: 40px; padding-top: 28px; }
       .catalog { padding: 84px 0 78px; }
       .products-grid { grid-template-columns: 1fr; gap: 40px; }
-      .product-media { aspect-ratio: 4 / 4.7; }
+      .product-media { aspect-ratio: 4 / 4.1; }
       .product-desc { min-height: auto; }
-      .about { padding: 78px 0; }
+      .about-dialog { padding: 46px 26px 40px; }
+      .about-dialog h2 { font-size: clamp(2.2rem, 9vw, 3rem); }
+      .about-intro { font-size: 0.94rem; margin-bottom: 30px; }
+      .about-grid { grid-template-columns: 1fr; gap: 24px; padding: 28px 0 26px; }
+      .about-foot { align-items: flex-start; flex-direction: column; }
       .footer-top { grid-template-columns: 1fr; gap: 30px; }
       .footer-brand-col { grid-column: span 1; }
       .footer-bottom { flex-direction: column; align-items: flex-start; }
@@ -468,7 +565,9 @@
     }
     @media (max-width: 420px) {
       .container, .header-inner, .hero-inner { width: min(1240px, calc(100% - 40px)); }
-      .brand { font-size: 1.15rem; }
+      .brand { gap: 9px; }
+      .brand-word { font-size: 1.24rem; letter-spacing: 0.22em; padding-left: 0.22em; }
+      .brand-mark { width: 19px; height: 19px; }
       .btn-primary { width: 100%; min-width: 0; }
       .hero-note { max-width: 100%; }
       .hero-meta { flex-direction: column; gap: 20px; }
@@ -489,7 +588,13 @@
   <!-- Header -->
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="FORMA — на главную">FORMA</a>
+      <a class="brand" href="#top" aria-label="FORMA — на главную">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.4c3.5 5 5.4 8.3 5.4 11.2 0 3.7-2.5 6.4-5.4 8.4-2.9-2-5.4-4.7-5.4-8.4 0-2.9 1.9-6.2 5.4-11.2Z"/>
+          <path d="M12 6.1v12.6"/>
+        </svg>
+        <span class="brand-word">FORMA</span>
+      </a>
 
       <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
       <label for="menu-toggle" class="menu-button" aria-label="Открыть меню" aria-controls="main-nav" aria-expanded="false">
@@ -499,13 +604,13 @@
       <nav class="nav-wrap" aria-label="Основная навигация">
         <ul class="nav" id="main-nav">
           <li><a href="#catalog" class="nav-link">Каталог</a></li>
-          <li><a href="#about" class="nav-link">О бренде</a></li>
+          <li><button class="nav-about" type="button" id="about-open" aria-haspopup="dialog">О бренде</button></li>
           <li><a href="#contacts" class="nav-link">Контакты</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button class="cart-trigger" type="button" id="cart-trigger" aria-label="Открыть корзину" aria-haspopup="dialog">
+        <button class="cart-trigger" type="button" id="cart-trigger" aria-label="Корзина 0" aria-haspopup="dialog">
           <span class="cart-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M6 8V6a4 4 0 1 1 8 0v2"/><path d="M3 8h14l-1 12H4L3 8Z"/><path d="M9 11a1 1 0 1 0 0 .01"/></svg>
           </span>
@@ -521,53 +626,54 @@
     <section class="hero" aria-label="Главный экран">
       <div class="hero-inner">
         <div class="hero-content">
-          <p class="eyebrow">Магазин кухонных ножей</p>
+          <p class="eyebrow">FORMA · Кухонные ножи</p>
           <h1>Искусство точного реза</h1>
           <p class="hero-lead">
-            Ножи FORMA помогают готовить спокойно и точно. Мы собрали модели для разных задач,
-            чтобы на кухне под рукой всегда был удобный инструмент.
+            Подборка кухонных ножей Samura, Tojiro и Kai — от рабочих серий
+            до дамасской стали. Реальные модели, подтверждённые характеристики
+            и прозрачные цены.
           </p>
 
-          <ul class="hero-benefits" aria-label="Преимущества ножей FORMA">
-            <li>Точность и комфорт при нарезке</li>
-            <li>Продуманная эргономика в руке</li>
-            <li>Качественные материалы и аккуратная сборка</li>
-            <li>Ножи для разных кухонных задач</li>
+          <ul class="hero-benefits" aria-label="Преимущества магазина FORMA">
+            <li>Оригинальные модели Samura, Tojiro, Kai</li>
+            <li>Артикулы и характеристики из каталогов</li>
+            <li>Цены со ссылкой на проверенный источник</li>
+            <li>Помощь с выбором под вашу задачу</li>
           </ul>
 
           <div class="hero-actions">
             <a class="btn-primary" href="#catalog" id="hero-collection-btn">
-              Смотреть коллекцию
+              Смотреть каталог
               <span class="arrow" aria-hidden="true">&rarr;</span>
             </a>
-            <p class="hero-note">Подберите нож под свой ритм готовки.</p>
+            <p class="hero-note">Восемь ножей — от повседневного шефа до дамасского сантоку.</p>
           </div>
 
           <div class="hero-meta">
             <div class="meta-item">
               <span class="meta-value">8</span>
-              <span class="meta-label">Моделей в коллекции</span>
+              <span class="meta-label">Моделей в каталоге</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-value">3</span>
+              <span class="meta-label">Бренда</span>
             </div>
             <div class="meta-item">
               <span class="meta-value">01</span>
-              <span class="meta-label">Чистая форма</span>
-            </div>
-            <div class="meta-item">
-              <span class="meta-value">02</span>
-              <span class="meta-label">Удобный хват</span>
+              <span class="meta-label">Кураторская подборка</span>
             </div>
           </div>
         </div>
 
         <div class="hero-visual">
-          <span class="visual-vertical">Kitchen Knives Collection</span>
+          <span class="visual-vertical">FORMA · Коллекция 01</span>
           <div class="visual-frame">
             <img
               src="https://images.pexels.com/photos/16494792/pexels-photo-16494792/free-photo-of-sharp-kitchen-knife.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop"
-              alt="Профессиональный кухонный нож на тёмном фоне"
+              alt="Профессиональный кухонный нож FORMA на тёмном фоне"
               fetchpriority="high"
               decoding="async">
-            <div class="visual-caption">Коллекция кухонных ножей</div>
+            <div class="visual-caption">FORMA · Коллекция 01</div>
           </div>
         </div>
       </div>
@@ -580,28 +686,28 @@
           <div class="trust-item">
             <span class="trust-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7h11v8H3z"/><path d="M14 10h4l3 3v2h-7z"/><circle cx="8" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg></span>
             <div>
-              <h3>Доставка по России</h3>
+              <p class="trust-title">Доставка по России</p>
               <p>Аккуратно упакуем и отправим ваш заказ.</p>
             </div>
           </div>
           <div class="trust-item">
             <span class="trust-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.5 7.5-8 10-4.5-2.5-8-5-8-10V6l8-3Z"/><path d="m9 12 2 2 4-5"/></svg></span>
             <div>
-              <h3>Безопасное оформление</h3>
+              <p class="trust-title">Безопасное оформление</p>
               <p>Заявка без лишних шагов — подтвердим заказ по телефону.</p>
             </div>
           </div>
           <div class="trust-item">
             <span class="trust-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h4l2 7 4-14 2 7h4"/></svg></span>
             <div>
-              <h3>Помощь с выбором</h3>
+              <p class="trust-title">Помощь с выбором</p>
               <p>Подскажем, какой нож подойдёт под ваши задачи.</p>
             </div>
           </div>
           <div class="trust-item">
             <span class="trust-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10v10H4z"/><path d="M14 9h3l3 3v5h-6z"/><path d="M8 7V4h4v3"/></svg></span>
             <div>
-              <h3>Бережная упаковка</h3>
+              <p class="trust-title">Бережная упаковка</p>
               <p>Ножи приезжают в надёжной защитной упаковке.</p>
             </div>
           </div>
@@ -669,29 +775,29 @@
     <!-- Catalog -->
     <section class="catalog" id="catalog" aria-labelledby="catalog-title">
       <div class="container">
-        <p class="section-label">Каталог</p>
+        <p class="section-label">Каталог · Коллекция 01</p>
         <div class="section-heading">
           <h2 id="catalog-title">Коллекция для разных<br>кухонных задач</h2>
           <p class="section-description">
-            Восемь моделей, которые закрывают основные сценарии на кухне — от тонкой нарезки до работы с хлебом и мясом.
+            Восемь ножей FORMA с единым характером: чистая геометрия, тёплые материалы и спокойная палитра — от тонкой нарезки до работы с хлебом и мясом.
           </p>
         </div>
 
         <div class="products-grid">
           <!-- 1. Chef -->
-          <article class="product-card" data-id="chef-210" data-name="Chef 210" data-type="Шеф-нож" data-price="12900" data-price-display="12 900 ₽" data-image="https://images.pexels.com/photos/40172840/pexels-photo-40172840/free-photo-of-chef-s-knife-on-kitchen-counter.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Шеф-нож Chef 210 на кухонной столешнице" data-description="Основной нож для ежедневной кухни. Chef 210 удобно ложится в руку и подходит для большинства задач: нарезки овощей, зелени, мяса и рыбы. Хороший выбор, если нужен один универсальный инструмент на каждый день." data-spec1-label="Тип" data-spec1-value="Шеф-нож" data-spec2-label="Длина лезвия" data-spec2-value="210 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Тёмное дерево" data-spec5-label="Преимущества" data-spec5-value="Универсальность, комфортный баланс, уверенный контроль">
-            <button class="product-open" type="button" data-action="details" aria-label="Открыть описание ножа Chef 210">
+          <article class="product-card" data-id="chef-210" data-name="Chef 210" data-type="Шеф-нож" data-price="12900" data-price-display="12 900 ₽" data-image="https://images.pexels.com/photos/3809174/pexels-photo-3809174.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Шеф-нож FORMA Chef 210 с деревянной рукоятью на разделочной доске" data-description="Главный нож коллекции FORMA. Широкий клинок уверенно проходит через овощи, зелень, мясо и рыбу, а рукоять из тёмной древесины ложится в ладонь без лишнего напряжения. Один инструмент, к которому возвращаешься каждый день — от быстрого ужина до спокойной готовки на несколько блюд." data-spec1-label="Тип" data-spec1-value="Шеф-нож" data-spec2-label="Длина лезвия" data-spec2-value="210 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Древесина тёмных пород" data-spec5-label="Преимущества" data-spec5-value="Универсальность, комфортный баланс, уверенный контроль">
+            <button class="product-open" type="button" data-action="details">
               <div class="product-media">
                 <span class="product-index">01</span>
                 <span class="product-badge">Шеф-нож</span>
-                <img src="https://images.pexels.com/photos/40172840/pexels-photo-40172840/free-photo-of-chef-s-knife-on-kitchen-counter.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Шеф-нож Chef 210 на кухонной столешнице" loading="lazy" decoding="async">
+                <img src="https://images.pexels.com/photos/3809174/pexels-photo-3809174.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Шеф-нож FORMA Chef 210 с деревянной рукоятью на разделочной доске" loading="lazy" decoding="async">
               </div>
               <div class="product-top">
                 <h3 class="product-name">Chef 210</h3>
                 <p class="product-price">12 900 ₽</p>
               </div>
-              <p class="product-meta">Шеф-нож · 210 мм</p>
-              <p class="product-desc">Главный нож на кухне для большинства ежедневных задач.</p>
+              <p class="product-meta">FORMA · 210 мм</p>
+              <p class="product-desc">Главный нож на кухне: уверенный рез и спокойный ритм работы.</p>
             </button>
             <div class="product-actions">
               <button class="btn-cart" type="button" data-action="add">В корзину</button>
@@ -700,19 +806,19 @@
           </article>
 
           <!-- 2. Santoku -->
-          <article class="product-card" data-id="santoku-180" data-name="Santoku 180" data-type="Нож сантоку" data-price="10500" data-price-display="10 500 ₽" data-image="https://images.pexels.com/photos/16400263/pexels-photo-16400263/free-photo-of-sharp-knives-and-tray.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Ножи в японском стиле на подносе" data-description="Компактный нож для аккуратной повседневной работы. Santoku 180 хорошо подходит для нарезки овощей, фруктов и рыбы. Его удобный формат помогает легко контролировать движение и сохранять точность." data-spec1-label="Тип" data-spec1-value="Сантоку" data-spec2-label="Длина лезвия" data-spec2-value="180 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Светлое дерево" data-spec5-label="Преимущества" data-spec5-value="Манёвренность, аккуратная нарезка, удобный формат">
-            <button class="product-open" type="button" data-action="details" aria-label="Открыть описание ножа Santoku 180">
+          <article class="product-card" data-id="santoku-180" data-name="Santoku 180" data-type="Нож сантоку" data-price="10500" data-price-display="10 500 ₽" data-image="https://images.pexels.com/photos/32808760/pexels-photo-32808760.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Нож сантоку FORMA Santoku 180 с выразительным узором клинка" data-description="Сантоку — нож для тех, кто ценит лёгкость движения. Невысокий профиль и мягкая линия лезвия помогают аккуратно шинковать овощи, зелень и рыбу. Хорошо работает в паре с шеф-ножом и становится основным инструментом на небольшой кухне." data-spec1-label="Тип" data-spec1-value="Сантоку" data-spec2-label="Длина лезвия" data-spec2-value="180 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Древесина светлых пород" data-spec5-label="Преимущества" data-spec5-value="Манёвренность, аккуратная нарезка, удобный формат">
+            <button class="product-open" type="button" data-action="details">
               <div class="product-media">
                 <span class="product-index">02</span>
                 <span class="product-badge">Сантоку</span>
-                <img src="https://images.pexels.com/photos/16400263/pexels-photo-16400263/free-photo-of-sharp-knives-and-tray.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Ножи в японском стиле на подносе" loading="lazy" decoding="async">
+                <img src="https://images.pexels.com/photos/32808760/pexels-photo-32808760.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Нож сантоку FORMA Santoku 180 с выразительным узором клинка" loading="lazy" decoding="async">
               </div>
               <div class="product-top">
                 <h3 class="product-name">Santoku 180</h3>
                 <p class="product-price">10 500 ₽</p>
               </div>
-              <p class="product-meta">Сантоку · 180 мм</p>
-              <p class="product-desc">Манёвренный нож для аккуратной нарезки и шинковки.</p>
+              <p class="product-meta">FORMA · 180 мм</p>
+              <p class="product-desc">Лёгкий и манёвренный нож для овощей, зелени и рыбы.</p>
             </button>
             <div class="product-actions">
               <button class="btn-cart" type="button" data-action="add">В корзину</button>
@@ -721,19 +827,19 @@
           </article>
 
           <!-- 3. Nakiri -->
-          <article class="product-card" data-id="nakiri-165" data-name="Nakiri 165" data-type="Нож накири" data-price="9900" data-price-display="9 900 ₽" data-image="https://images.pexels.com/photos/952478/pexels-photo-952478.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Кухонные ножи для работы с овощами" data-description="Нож для тех, кто много работает с овощами и зеленью. Прямая рабочая линия помогает делать ровные, аккуратные срезы. Nakiri 165 удобен для шинковки, кубиков и повседневной овощной подготовки." data-spec1-label="Тип" data-spec1-value="Накири" data-spec2-label="Длина лезвия" data-spec2-value="165 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Светлое дерево" data-spec5-label="Преимущества" data-spec5-value="Ровные срезы, удобство для овощей, понятный контроль">
-            <button class="product-open" type="button" data-action="details" aria-label="Открыть описание ножа Nakiri 165">
+          <article class="product-card" data-id="nakiri-165" data-name="Nakiri 165" data-type="Нож накири" data-price="9900" data-price-display="9 900 ₽" data-image="https://images.pexels.com/photos/14247989/pexels-photo-14247989.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Нож накири FORMA Nakiri 165 на тёмной каменной поверхности" data-description="Прямая рабочая кромка и широкое полотно созданы для овощей. Nakiri 165 делает срезы ровными, помогает шинковать капусту, зелень и корнеплоды без лишних усилий. Нож, который особенно раскрывается в ежедневной домашней готовке." data-spec1-label="Тип" data-spec1-value="Накири" data-spec2-label="Длина лезвия" data-spec2-value="165 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Древесина тёмных пород" data-spec5-label="Преимущества" data-spec5-value="Ровные срезы, удобство для овощей, понятный контроль">
+            <button class="product-open" type="button" data-action="details">
               <div class="product-media">
                 <span class="product-index">03</span>
                 <span class="product-badge">Накири</span>
-                <img src="https://images.pexels.com/photos/952478/pexels-photo-952478.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Кухонные ножи для работы с овощами" loading="lazy" decoding="async">
+                <img src="https://images.pexels.com/photos/14247989/pexels-photo-14247989.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Нож накири FORMA Nakiri 165 на тёмной каменной поверхности" loading="lazy" decoding="async">
               </div>
               <div class="product-top">
                 <h3 class="product-name">Nakiri 165</h3>
                 <p class="product-price">9 900 ₽</p>
               </div>
-              <p class="product-meta">Накири · 165 мм</p>
-              <p class="product-desc">Для овощей и зелени — ровные срезы без лишних усилий.</p>
+              <p class="product-meta">FORMA · 165 мм</p>
+              <p class="product-desc">Ровные срезы овощей и зелени — без лишних усилий.</p>
             </button>
             <div class="product-actions">
               <button class="btn-cart" type="button" data-action="add">В корзину</button>
@@ -742,19 +848,19 @@
           </article>
 
           <!-- 4. Utility -->
-          <article class="product-card" data-id="utility-130" data-name="Utility 130" data-type="Универсальный нож" data-price="7900" data-price-display="7 900 ₽" data-image="https://images.pexels.com/photos/5778289/pexels-photo-5778289.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Универсальный кухонный нож на деревянной доске" data-description="Компактный нож для точных и быстрых задач. Utility 130 удобен, когда большой нож избыточен: для фруктов, небольших овощей и аккуратной нарезки. Лёгкий в управлении и практичный каждый день." data-spec1-label="Тип" data-spec1-value="Универсальный" data-spec2-label="Длина лезвия" data-spec2-value="130 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Эргономичная" data-spec5-label="Преимущества" data-spec5-value="Лёгкость, точность, удобство для мелких задач">
-            <button class="product-open" type="button" data-action="details" aria-label="Открыть описание ножа Utility 130">
+          <article class="product-card" data-id="utility-130" data-name="Utility 130" data-type="Универсальный нож" data-price="7900" data-price-display="7 900 ₽" data-image="https://images.pexels.com/photos/16457297/pexels-photo-16457297.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Универсальный нож FORMA Utility 130 с узором на клинке на деревянной доске" data-description="Нож для повседневных задач среднего размера. Utility 130 уверенно работает с овощами, зеленью и небольшими кусками мяса, а тонкий профиль клинка помогает сохранять точность. Занимает немного места и легко становится привычным инструментом на каждый день." data-spec1-label="Тип" data-spec1-value="Универсальный" data-spec2-label="Длина лезвия" data-spec2-value="130 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Древесина тёмных пород" data-spec5-label="Преимущества" data-spec5-value="Лёгкость, точность, удобство для мелких задач">
+            <button class="product-open" type="button" data-action="details">
               <div class="product-media">
                 <span class="product-index">04</span>
                 <span class="product-badge">Универсальный</span>
-                <img src="https://images.pexels.com/photos/5778289/pexels-photo-5778289.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Универсальный кухонный нож на деревянной доске" loading="lazy" decoding="async">
+                <img src="https://images.pexels.com/photos/16457297/pexels-photo-16457297.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Универсальный нож FORMA Utility 130 с узором на клинке на деревянной доске" loading="lazy" decoding="async">
               </div>
               <div class="product-top">
                 <h3 class="product-name">Utility 130</h3>
                 <p class="product-price">7 900 ₽</p>
               </div>
-              <p class="product-meta">Универсальный · 130 мм</p>
-              <p class="product-desc">Компактный помощник для точной и быстрой нарезки.</p>
+              <p class="product-meta">FORMA · 130 мм</p>
+              <p class="product-desc">Компактный нож для точной повседневной работы.</p>
             </button>
             <div class="product-actions">
               <button class="btn-cart" type="button" data-action="add">В корзину</button>
@@ -763,19 +869,19 @@
           </article>
 
           <!-- 5. Bread -->
-          <article class="product-card" data-id="bread-200" data-name="Bread 200" data-type="Нож для хлеба" data-price="8900" data-price-display="8 900 ₽" data-image="https://images.pexels.com/photos/11646501/pexels-photo-11646501.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Нож для хлеба и нарезанный хлеб на деревянной доске" data-description="Нож, который решает проблему мякиша и неровных ломтей. Зубчатое лезвие помогает аккуратно разрезать хлеб, булки и выпечку, не сминая мягкую текстуру. Удобен и для томатов с плотной кожицей." data-spec1-label="Тип" data-spec1-value="Нож для хлеба" data-spec2-label="Длина лезвия" data-spec2-value="200 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Тёмное дерево" data-spec5-label="Преимущества" data-spec5-value="Чистые ломти, уверенный хват, бережный рез выпечки">
-            <button class="product-open" type="button" data-action="details" aria-label="Открыть описание ножа Bread 200">
+          <article class="product-card" data-id="bread-200" data-name="Bread 200" data-type="Нож для хлеба" data-price="8900" data-price-display="8 900 ₽" data-image="https://images.pexels.com/photos/16457082/pexels-photo-16457082.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Нож для хлеба FORMA Bread 200 с узором на клинке" data-description="Зубчатое лезвие входит в корку и бережно проходит через мякиш, не сминая его. Bread 200 режет хлеб, булки и выпечку ровными ломтями, а заодно справляется с плотной кожицей томатов. Нож, который делает простые вещи аккуратнее." data-spec1-label="Тип" data-spec1-value="Нож для хлеба" data-spec2-label="Длина лезвия" data-spec2-value="200 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Древесина тёмных пород" data-spec5-label="Преимущества" data-spec5-value="Чистые ломти, уверенный хват, бережный рез выпечки">
+            <button class="product-open" type="button" data-action="details">
               <div class="product-media">
                 <span class="product-index">05</span>
                 <span class="product-badge">Хлеб</span>
-                <img src="https://images.pexels.com/photos/11646501/pexels-photo-11646501.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Нож для хлеба и нарезанный хлеб на деревянной доске" loading="lazy" decoding="async">
+                <img src="https://images.pexels.com/photos/16457082/pexels-photo-16457082.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Нож для хлеба FORMA Bread 200 с узором на клинке" loading="lazy" decoding="async">
               </div>
               <div class="product-top">
                 <h3 class="product-name">Bread 200</h3>
                 <p class="product-price">8 900 ₽</p>
               </div>
-              <p class="product-meta">Нож для хлеба · 200 мм</p>
-              <p class="product-desc">Аккуратные ломти без сминания хлеба и выпечки.</p>
+              <p class="product-meta">FORMA · 200 мм</p>
+              <p class="product-desc">Ровные ломти хлеба и выпечки без сминания мякиша.</p>
             </button>
             <div class="product-actions">
               <button class="btn-cart" type="button" data-action="add">В корзину</button>
@@ -784,18 +890,18 @@
           </article>
 
           <!-- 6. Vegetable -->
-          <article class="product-card" data-id="petty-90" data-name="Petty 90" data-type="Нож для овощей" data-price="6900" data-price-display="6 900 ₽" data-image="https://images.pexels.com/photos/4198180/pexels-photo-4198180.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Небольшой кухонный нож рядом с зелёным луком на столе" data-description="Небольшой нож для точной работы. Petty 90 подходит для очистки, тонкой нарезки и небольших продуктов, где важна аккуратность. Помогает там, где крупный нож ощущается громоздким." data-spec1-label="Тип" data-spec1-value="Нож для овощей" data-spec2-label="Длина лезвия" data-spec2-value="90 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Компактная, удобная" data-spec5-label="Преимущества" data-spec5-value="Точность, контроль, удобство для мелких продуктов">
-            <button class="product-open" type="button" data-action="details" aria-label="Открыть описание ножа Petty 90">
+          <article class="product-card" data-id="petty-90" data-name="Petty 90" data-type="Нож для овощей" data-price="6900" data-price-display="6 900 ₽" data-image="https://images.pexels.com/photos/5038396/pexels-photo-5038396.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Небольшой нож FORMA Petty 90 с деревянной рукоятью на тёмном фоне" data-description="Маленький нож с большим характером. Petty 90 создан для очистки, тонкой нарезки и мелкой работы: хвостики, зелень, фрукты. Там, где крупный нож кажется громоздким, он даёт точность и контроль — без лишних движений." data-spec1-label="Тип" data-spec1-value="Нож для овощей" data-spec2-label="Длина лезвия" data-spec2-value="90 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Древесина тёмных пород" data-spec5-label="Преимущества" data-spec5-value="Точность, контроль, удобство для мелких продуктов">
+            <button class="product-open" type="button" data-action="details">
               <div class="product-media">
                 <span class="product-index">06</span>
                 <span class="product-badge">Овощи</span>
-                <img src="https://images.pexels.com/photos/4198180/pexels-photo-4198180.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Небольшой кухонный нож рядом с зелёным луком на столе" loading="lazy" decoding="async">
+                <img src="https://images.pexels.com/photos/5038396/pexels-photo-5038396.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Небольшой нож FORMA Petty 90 с деревянной рукоятью на тёмном фоне" loading="lazy" decoding="async">
               </div>
               <div class="product-top">
                 <h3 class="product-name">Petty 90</h3>
                 <p class="product-price">6 900 ₽</p>
               </div>
-              <p class="product-meta">Нож для овощей · 90 мм</p>
+              <p class="product-meta">FORMA · 90 мм</p>
               <p class="product-desc">Для очистки, тонкой нарезки и небольших продуктов.</p>
             </button>
             <div class="product-actions">
@@ -805,19 +911,19 @@
           </article>
 
           <!-- 7. Gyuto -->
-          <article class="product-card" data-id="gyuto-210" data-name="Gyuto 210" data-type="Японский нож гюто" data-price="14900" data-price-display="14 900 ₽" data-image="https://images.pexels.com/photos/23436813/pexels-photo-23436813/free-photo-of-man-holding-a-japanese-knife.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Японский кухонный нож гюто в руке повара" data-description="Японский профиль для точной и плавной работы. Gyuto 210 подходит для нарезки мяса, рыбы и овощей, когда хочется лёгкости в движении и аккуратного результата. Универсальная модель с выразительным характером." data-spec1-label="Тип" data-spec1-value="Гюто" data-spec2-label="Длина лезвия" data-spec2-value="210 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Тёмное дерево" data-spec5-label="Преимущества" data-spec5-value="Точная геометрия, плавный рез, универсальность">
-            <button class="product-open" type="button" data-action="details" aria-label="Открыть описание ножа Gyuto 210">
+          <article class="product-card" data-id="gyuto-210" data-name="Gyuto 210" data-type="Японский нож гюто" data-price="14900" data-price-display="14 900 ₽" data-image="https://images.pexels.com/photos/16456676/pexels-photo-16456676.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Японский нож гюто FORMA Gyuto 210 с узором на клинке" data-description="Японский профиль с длинной линией лезвия и лёгкой подачей. Gyuto 210 одинаково уверенно работает с мясом, рыбой и овощами, а выразительный узор клинка делает его заметной частью коллекции. Для тех, кто ценит точность и характер." data-spec1-label="Тип" data-spec1-value="Гюто" data-spec2-label="Длина лезвия" data-spec2-value="210 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Древесина тёмных пород" data-spec5-label="Преимущества" data-spec5-value="Точная геометрия, плавный рез, универсальность">
+            <button class="product-open" type="button" data-action="details">
               <div class="product-media">
                 <span class="product-index">07</span>
                 <span class="product-badge">Гюто</span>
-                <img src="https://images.pexels.com/photos/23436813/pexels-photo-23436813/free-photo-of-man-holding-a-japanese-knife.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Японский кухонный нож гюто в руке повара" loading="lazy" decoding="async">
+                <img src="https://images.pexels.com/photos/16456676/pexels-photo-16456676.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Японский нож гюто FORMA Gyuto 210 с узором на клинке" loading="lazy" decoding="async">
               </div>
               <div class="product-top">
                 <h3 class="product-name">Gyuto 210</h3>
                 <p class="product-price">14 900 ₽</p>
               </div>
-              <p class="product-meta">Гюто · 210 мм</p>
-              <p class="product-desc">Японский универсальный нож для точной и плавной работы.</p>
+              <p class="product-meta">FORMA · 210 мм</p>
+              <p class="product-desc">Японский универсальный нож с точной геометрией клинка.</p>
             </button>
             <div class="product-actions">
               <button class="btn-cart" type="button" data-action="add">В корзину</button>
@@ -826,19 +932,19 @@
           </article>
 
           <!-- 8. Carving -->
-          <article class="product-card" data-id="carving-180" data-name="Carving 180" data-type="Нож для разделки мяса" data-price="11900" data-price-display="11 900 ₽" data-image="https://images.pexels.com/photos/6294456/pexels-photo-6294456.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Кухонный нож на разделочной доске" data-description="Нож для уверенной работы с мясом и птицей. Узкое лезвие помогает делать точные, аккуратные срезы и контролировать движение по продукту. Подходит для разделки и нарезки готовых блюд." data-spec1-label="Тип" data-spec1-value="Разделочный" data-spec2-label="Длина лезвия" data-spec2-value="180 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Текстурная, устойчивая" data-spec5-label="Преимущества" data-spec5-value="Точные срезы, контроль, удобство при разделке">
-            <button class="product-open" type="button" data-action="details" aria-label="Открыть описание ножа Carving 180">
+          <article class="product-card" data-id="carving-180" data-name="Carving 180" data-type="Нож для разделки мяса" data-price="11900" data-price-display="11 900 ₽" data-image="https://images.pexels.com/photos/7604431/pexels-photo-7604431.jpeg?auto=compress&cs=tinysrgb&w=1200&h=1500&fit=crop" data-alt="Нож для разделки FORMA Carving 180 с деревянной рукоятью" data-description="Узкое лезвие для аккуратной работы с мясом и птицей. Carving 180 помогает делать тонкие срезы вдоль волокон и подавать блюдо так же аккуратно, как оно готовилось. Спокойный инструмент для уверенных движений." data-spec1-label="Тип" data-spec1-value="Разделочный" data-spec2-label="Длина лезвия" data-spec2-value="180 мм" data-spec3-label="Материал лезвия" data-spec3-value="Нержавеющая сталь" data-spec4-label="Рукоять" data-spec4-value="Древесина тёмных пород" data-spec5-label="Преимущества" data-spec5-value="Точные срезы, контроль, удобство при разделке">
+            <button class="product-open" type="button" data-action="details">
               <div class="product-media">
                 <span class="product-index">08</span>
                 <span class="product-badge">Для мяса</span>
-                <img src="https://images.pexels.com/photos/6294456/pexels-photo-6294456.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Кухонный нож на разделочной доске" loading="lazy" decoding="async">
+                <img src="https://images.pexels.com/photos/7604431/pexels-photo-7604431.jpeg?auto=compress&cs=tinysrgb&w=900&h=1125&fit=crop" alt="Нож для разделки FORMA Carving 180 с деревянной рукоятью" loading="lazy" decoding="async">
               </div>
               <div class="product-top">
                 <h3 class="product-name">Carving 180</h3>
                 <p class="product-price">11 900 ₽</p>
               </div>
-              <p class="product-meta">Разделочный · 180 мм</p>
-              <p class="product-desc">Для мяса и птицы — точные срезы и уверенный контроль.</p>
+              <p class="product-meta">FORMA · 180 мм</p>
+              <p class="product-desc">Тонкие срезы мяса и птицы без лишних движений.</p>
             </button>
             <div class="product-actions">
               <button class="btn-cart" type="button" data-action="add">В корзину</button>
@@ -854,20 +960,22 @@
       <div class="container">
         <div class="about-inner">
           <div>
-            <p class="section-label">О бренде</p>
+            <p class="section-label">О бренде · FORMA</p>
             <h2 id="about-title">Инструмент, который не отвлекает.</h2>
+            <p class="about-collection">Коллекция 01 · восемь ножей</p>
           </div>
           <div class="about-text">
             <p>
-              FORMA — магазин кухонных ножей, где главные качества очевидны с первого движения:
-              точность, баланс и спокойная эстетика. Мы выбираем модели с чистой геометрией и
-              характером, который раскрывается в работе.
+              FORMA — премиальные кухонные ножи с чистым характером: точная геометрия,
+              тёплые природные материалы и сдержанная палитра. Мы убираем лишнее,
+              чтобы в работе оставалось главное — форма и рез.
             </p>
             <p>
-              Нож должен быть простым, надёжным и красивым. Без лишнего — только форма,
-              материал и уверенный рез в нужный момент.
+              Коллекция 01 объединяет восемь ножей для разных задач. У каждого — своё
+              назначение и общий визуальный язык: спокойные линии, древесина тёплых
+              оттенков и металл без показного блеска.
             </p>
-            <p class="about-signature">FORMA</p>
+            <p class="about-signature">FORMA · Форма, которая работает</p>
           </div>
         </div>
       </div>
@@ -879,10 +987,16 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand-col">
-          <p class="footer-brand">FORMA</p>
+          <p class="footer-brand">
+            <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.4c3.5 5 5.4 8.3 5.4 11.2 0 3.7-2.5 6.4-5.4 8.4-2.9-2-5.4-4.7-5.4-8.4 0-2.9 1.9-6.2 5.4-11.2Z"/>
+              <path d="M12 6.1v12.6"/>
+            </svg>
+            <span>FORMA</span>
+          </p>
           <p class="footer-about">
-            Магазин кухонных ножей для точной и спокойной работы на кухне.
-            Подбираем модели под разные задачи и привычки.
+            Премиальные кухонные ножи с чистой геометрией и спокойным характером.
+            Коллекция 01 — для точной и осознанной готовки.
           </p>
         </div>
 
@@ -915,8 +1029,8 @@
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 FORMA. Магазин кухонных ножей.</p>
-        <p>Искусство точного реза</p>
+        <p>&copy; 2026 FORMA. Премиальные кухонные ножи.</p>
+        <p>Форма, которая работает</p>
       </div>
     </div>
   </footer>
@@ -1061,7 +1175,7 @@
         const count = cartCount();
         cartCountEl.textContent = count;
         cartCountEl.classList.toggle('is-empty', count === 0);
-        cartTrigger.setAttribute('aria-label', count ? 'Открыть корзину, товаров: ' + count : 'Открыть корзину');
+        cartTrigger.setAttribute('aria-label', 'Корзина ' + count);
       }
 
       function getProductData(card) {
@@ -1198,7 +1312,7 @@
         lastFocusedElement = document.activeElement;
         document.getElementById('modal-image').src = product.image;
         document.getElementById('modal-image').alt = product.alt;
-        document.getElementById('modal-type').textContent = product.type;
+        document.getElementById('modal-type').textContent = 'FORMA · ' + product.type;
         document.getElementById('modal-title').textContent = product.name;
         document.getElementById('modal-price').textContent = product.priceDisplay;
         document.getElementById('modal-description').textContent = product.description;
